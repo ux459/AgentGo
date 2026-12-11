@@ -26,6 +26,8 @@ export interface ClientOptions {
   token?: string;
   pairingCode?: string;
   client?: { name: string; version: string };
+  /** 连接断开（含内核主动关闭）时回调；握手失败不会触发 */
+  onClose?: (code: number, reason: string) => void;
 }
 
 interface PendingCall {
@@ -49,12 +51,15 @@ export class AgentGoClient {
   private readonly listeners = new Set<Listener>();
   private calls = 0;
 
-  private constructor(socket: WebSocket, hello: HelloOkFrame) {
+  private constructor(socket: WebSocket, hello: HelloOkFrame, onClose?: (code: number, reason: string) => void) {
     this.socket = socket;
     this.coreApi = hello.coreApi;
     this.principal = hello.principal;
     socket.onmessage = (event) => this.receive(String(event.data));
-    socket.onclose = () => this.rejectAll(new ClientError({ code: 'kernel.cancelled', message: '连接已断开' }));
+    socket.onclose = (event) => {
+      this.rejectAll(new ClientError({ code: 'kernel.cancelled', message: '连接已断开' }));
+      onClose?.(event.code, event.reason);
+    };
   }
 
   static connect(options: ClientOptions): Promise<AgentGoClient> {
@@ -75,8 +80,9 @@ export class AgentGoClient {
         if (frame?.type === 'hello.ok') {
           socket.onopen = null;
           socket.onerror = null;
-          resolve(new AgentGoClient(socket, frame));
+          resolve(new AgentGoClient(socket, frame, options.onClose));
         } else if (frame?.type === 'hello.error') {
+          socket.onclose = null;
           socket.close();
           reject(new ClientError(frame.error));
         }

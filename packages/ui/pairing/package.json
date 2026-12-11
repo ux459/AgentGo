@@ -1,0 +1,29 @@
+{
+  "name": "@agentgo/ui-pairing",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "agentgo": {
+    "ui": {
+      "role": "plugin",
+      "order": 160
+    }
+  },
+  "dependencies": {
+    "@agentgo/contract-auth": "workspace:*",
+    "@agentgo/contract-ui": "workspace:*",
+    "@agentgo/ui-connection": "workspace:*",
+    "@agentgo/ui-kit": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

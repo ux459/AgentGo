@@ -41,6 +41,7 @@
     "@agentgo/tool-ask-user",
     "@agentgo/provider-openai",
     "@agentgo/provider-anthropic",
-    "@agentgo/provider-local"
+    "@agentgo/provider-local",
+    "@agentgo/ui-serve"
   ]
 }

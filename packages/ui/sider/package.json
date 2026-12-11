@@ -1,0 +1,29 @@
+{
+  "name": "@agentgo/ui-sider",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "agentgo": {
+    "ui": {
+      "role": "plugin",
+      "order": 70
+    }
+  },
+  "dependencies": {
+    "@agentgo/contract-ui": "workspace:*",
+    "@agentgo/ui-kit": "workspace:*",
+    "@agentgo/ui-router": "workspace:*",
+    "@agentgo/ui-state": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

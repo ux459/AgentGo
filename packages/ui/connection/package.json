@@ -1,0 +1,32 @@
+{
+  "name": "@agentgo/ui-connection",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "agentgo": {
+    "ui": {
+      "role": "plugin",
+      "order": 10
+    }
+  },
+  "dependencies": {
+    "@agentgo/client": "workspace:*",
+    "@agentgo/contract-auth": "workspace:*",
+    "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/contract-protocol": "workspace:*",
+    "@agentgo/contract-ui": "workspace:*",
+    "@agentgo/ui-kit": "workspace:*",
+    "react": "^19.0.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

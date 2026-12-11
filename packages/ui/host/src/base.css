@@ -1,0 +1,218 @@
+/* AgentGo 界面基座：复位 + 设计令牌 + 揭示动效。
+   插件只消费令牌，不各自定义颜色与缓动。 */
+
+:root {
+  --ease: cubic-bezier(0.38, 0, 0, 1);
+  --dur-micro: 0.3s;
+  --dur-base: 0.5s;
+  --dur-panel: 0.7s;
+  --dur-route: 1s;
+  /* 关键帧名走变量：CSS Modules 会把字面量关键帧名改写掉，插件跨文件引用会断 */
+  --anim-reveal: ag-reveal;
+  --anim-fade: ag-fade;
+  --anim-wipe: ag-wipe;
+  --anim-spin: ag-spin;
+  --anim-pulse: ag-pulse;
+
+  --bg: #f6f4f0;
+  --bg-grain: radial-gradient(1200px 600px at 12% -10%, rgba(232, 69, 44, 0.08), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --surface-3: #e5e2db;
+  --line: rgba(23, 20, 15, 0.1);
+  --line-strong: rgba(23, 20, 15, 0.18);
+  --text: #17140f;
+  --text-dim: #6a6357;
+  --text-faint: #989183;
+  --accent: #e8452c;
+  --accent-2: #ffb020;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(232, 69, 44, 0.1);
+  --ok: #1f9d55;
+  --ok-soft: rgba(31, 157, 85, 0.12);
+  --warn: #b97300;
+  --warn-soft: rgba(185, 115, 0, 0.12);
+  --danger: #d92d20;
+  --danger-soft: rgba(217, 45, 32, 0.1);
+  --info: #2f6fed;
+  --info-soft: rgba(47, 111, 237, 0.1);
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --shadow-1: 0 1px 2px rgba(23, 20, 15, 0.06), 0 8px 24px rgba(23, 20, 15, 0.06);
+  --shadow-2: 0 2px 6px rgba(23, 20, 15, 0.08), 0 24px 60px rgba(23, 20, 15, 0.14);
+
+  --font: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Code', 'Noto Sans Mono', ui-monospace, monospace;
+}
+
+[data-theme='dark'] {
+  --bg: #0f0e0c;
+  --bg-grain: radial-gradient(1200px 600px at 12% -10%, rgba(232, 69, 44, 0.16), transparent 60%);
+  --surface: #181613;
+  --surface-2: #211e1a;
+  --surface-3: #2b2722;
+  --line: rgba(255, 248, 235, 0.1);
+  --line-strong: rgba(255, 248, 235, 0.2);
+  --text: #f3efe8;
+  --text-dim: #a09789;
+  --text-faint: #6f685d;
+  --accent: #ff5a3c;
+  --accent-2: #ffc145;
+  --accent-ink: #1a0d08;
+  --accent-soft: rgba(255, 90, 60, 0.16);
+  --ok: #3ecf7d;
+  --ok-soft: rgba(62, 207, 125, 0.16);
+  --warn: #f0a92c;
+  --warn-soft: rgba(240, 169, 44, 0.16);
+  --danger: #ff6b5e;
+  --danger-soft: rgba(255, 107, 94, 0.16);
+  --info: #6f9bff;
+  --info-soft: rgba(111, 155, 255, 0.16);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.5), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-grain), var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 揭示动效：淡入 + 中心缩放，面板用 clip-path 展开 */
+@keyframes ag-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ag-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ag-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ag-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ag-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ag-root {
+  height: 100%;
+}
+
+.ag-boot {
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  height: 100%;
+  text-align: center;
+  animation: ag-fade var(--dur-base) var(--ease) both;
+}
+
+.ag-boot__mark {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ag-boot__text {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

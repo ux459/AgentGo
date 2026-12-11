@@ -44,6 +44,7 @@
     "@agentgo/tool-git-status": "workspace:*",
     "@agentgo/tool-shell-exec": "workspace:*",
     "@agentgo/tool-todo": "workspace:*",
-    "@agentgo/tool-web-fetch": "workspace:*"
+    "@agentgo/tool-web-fetch": "workspace:*",
+    "@agentgo/ui-serve": "workspace:*"
   }
 }

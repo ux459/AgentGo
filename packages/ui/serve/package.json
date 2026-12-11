@@ -1,0 +1,20 @@
+{
+  "name": "@agentgo/ui-serve",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-auth": "workspace:*",
+    "@agentgo/contract-transport": "workspace:*",
+    "@agentgo/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  }
+}

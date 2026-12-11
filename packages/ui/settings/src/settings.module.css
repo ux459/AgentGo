@@ -1,0 +1,41 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  max-width: 860px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.overrides {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.hint {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.plugins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

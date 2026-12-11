@@ -7,10 +7,12 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "typecheck": "pnpm -r typecheck",
-    "dev": "node --experimental-strip-types packages/boot/src/index.ts"
+    "dev": "node --experimental-strip-types packages/boot/src/index.ts",
+    "build:ui": "node scripts/build-ui.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "esbuild": "^0.25.12",
     "typescript": "^5.9.3"
   }
 }

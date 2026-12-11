@@ -1,0 +1,101 @@
+.stack {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+  margin: 0 auto 12px;
+}
+
+.title {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--accent-soft);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  animation: var(--anim-reveal) var(--dur-base) var(--ease) both;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.expire {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.preview {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.diff,
+.command,
+.text {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.command {
+  font-family: var(--mono);
+}
+
+.add {
+  color: var(--ok);
+}
+
+.del {
+  color: var(--danger);
+}
+
+.hunk {
+  color: var(--info);
+}
+
+.meta {
+  color: var(--text-faint);
+}
+
+.plain {
+  color: var(--text-dim);
+}
+
+.question {
+  display: grid;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,113 @@
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--dur-micro) var(--ease);
+}
+
+.running {
+  border-color: var(--info-soft);
+}
+
+.error {
+  border-color: var(--danger-soft);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  background: var(--surface-2);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.ok .dot {
+  background: var(--ok);
+}
+
+.error .dot {
+  background: var(--danger);
+}
+
+.name {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.summary {
+  overflow: hidden;
+  color: var(--text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.duration {
+  color: var(--text-faint);
+}
+
+.toggle {
+  color: var(--text-faint);
+}
+
+.progress {
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+  color: var(--info);
+  font-size: 12px;
+}
+
+.body {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  animation: var(--anim-fade) var(--dur-micro) var(--ease) both;
+}
+
+.section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pre {
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 280px;
+  overflow: auto;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preError {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

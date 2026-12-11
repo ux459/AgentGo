@@ -1,0 +1,31 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transition: background var(--dur-micro) var(--ease);
+}
+
+.dot[data-status='ready'] {
+  background: var(--ok);
+}
+
+.dot[data-status='connecting'] {
+  background: var(--info);
+  animation: var(--anim-pulse) 1.2s var(--ease) infinite;
+}
+
+.dot[data-status='unauthorized'] {
+  background: var(--warn);
+}
+
+.dot[data-status='offline'],
+.dot[data-status='failed'] {
+  background: var(--danger);
+}

@@ -2,13 +2,13 @@
   <img src="docs/assets/logo.svg" width="96" alt="AgentGo 图标" />
   <h1>AgentGo</h1>
   <p><strong>自研 agent 的跨端应用</strong><br />Node.js 内核 + React 前端 · 单仓库构建桌面端与手机端</p>
-  <p>v0.0.1 · 代号 start-ED</p>
+  <p>v0.0.2 · 代号 UX</p>
 </div>
 
 <img src="docs/assets/divider.svg" width="100%" alt="" />
 
 > [!NOTE]
-> v0.0.1 只落地内核骨架：插件装载、事件总线、WebSocket 传输与 `kernel.*` 方法。agent 调度、工具集、模式与界面只有契约，没有实现。
+> v0.0.2（UX）把基础功能全部落地：存储、鉴权与会话、历史、权限与审批、运行域（模型流 / 工具派发 / 上下文 / 配额）、12 个工具、变更集、Linux 沙箱，以及浏览器界面（宿主 + 16 个 UI 插件）。其余四个模式、People、CEO 与 Go 壳仍只有契约。
 
 ## 定位
 
@@ -18,12 +18,12 @@ agent 逻辑自己实现，不依赖外部 CLI 的运行时。**一切皆为插�
 
 | 类别 | 定义 | 包 |
 | --- | --- | --- |
-| 框架 | 只负责装载插件与注册表，不含任何功能 | `core`（内核侧）、`ui/host`（浏览器侧，待建） |
-| 库 | 只提供类型与调用封装，不注册任何东西 | `contracts/*`、`client` |
-| 插件 | 一切功能 | `bus`、`in/ws`、`kernel-api`、`tools/*`、`providers/*`… |
+| 框架 | 只负责装载插件与注册表，不含任何功能 | `core`（内核侧）、`ui/host`（浏览器侧） |
+| 库 | 只提供类型与调用封装，不注册任何东西 | `contracts/*`、`client`、`libs/*`、`ui/kit` |
+| 插件 | 一切功能 | `bus`、`in/ws`、`kernel-api`、`tools/*`、`providers/*`、`ui/*`… |
 | 壳 | 只打包与启动（Go），不提供 HTTP、不注册能力、不参与协议 | `shells/`（待建） |
 
-插件只依赖 `core` 与 `contracts/*`；插件之间不互相 import，只通过注册表与事件总线协作。
+插件只依赖 `core` 与 `contracts/*`；插件之间不互相 import，只通过注册表与事件总线协作。前端同理：UI 插件之间只通过宿主服务互相找得到。
 
 ## 目录
 
@@ -32,13 +32,24 @@ agentgo.config.json    启动配置：host / port / dataDir / callTimeoutMs / pl
 packages/
 ├── core/               框架：插件装载 + 服务注册表
 ├── client/             库：协议客户端
-├── contracts/          库：类型契约（protocol、transport、bus、tool、provider…）
+├── contracts/          库：类型契约（protocol、transport、bus、tool、provider、ui…）
+├── libs/               库：ids、sse、text-diff、openai-compat
 ├── bus/                插件：事件总线（seq、环形缓冲、续传）
 ├── kernel-api/         插件：kernel.* 方法
 ├── boot/               装配入口：读配置、按依赖顺序装载
-├── in/ws/              插件：WebSocket 传输 + /healthz
-├── tools/fs-read/      插件：工具 fs.read
-└── providers/openai/   插件：OpenAI 兼容端点（listModels）
+├── in/ws/              插件：WebSocket 传输 + /healthz + http 分发
+├── auth/               插件：handshake、pairing、devices、ticket
+├── store/jsonl/        插件：JSONL 存储
+├── session/ history/   插件：会话与单写者租约、消息历史
+├── permission/ approval/  插件：权限分档、审批
+├── agent/              插件：loop、context、dispatch、control、budget
+├── changes/            插件：track、diff
+├── sandbox/linux/      插件：命名空间隔离
+├── tools/              插件：12 个工具（fs.*、git.*、web.fetch、shell.exec、todo、ask.user）
+├── providers/          插件：openai、anthropic、local
+├── modes/chat/policy/  插件：chat 模式策略
+└── ui/                 宿主 + ui-kit + 16 个 UI 插件 + ui-serve（静态资源）
+scripts/                build-ui.mjs（界面构建）、sync-versions.mjs、sync-boot-deps.mjs
 docs/assets/            自述文件用到的图标
 ```
 
@@ -50,7 +61,7 @@ docs/assets/            自述文件用到的图标
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-fs-read',
-    version: '0.0.1',
+    version: '0.0.2',
     coreApi: '^0.0.1',
     namespace: 'fs.read',
     provides: ['tool'],
@@ -72,6 +83,8 @@ export const plugin: Plugin = {
 | 卸载释放 | 先中止 `signal`，再 `deactivate`，最后按插件释放注册 |
 
 能力种类是开放字符串，契约由 `@agentgo/contract-*` 定义，内核不解释。
+
+UI 插件两端同构，也是 `manifest + activate(ctx)`：`ctx.register(slot, id, contribution)` 贡献插槽，`ctx.provide` / `ctx.use` / `ctx.tryUse` 注册与取用宿主服务。
 
 ## 协议（1.0.0）
 
@@ -98,11 +111,15 @@ export const plugin: Plugin = {
 
 | 已实现 | 只有契约 |
 | --- | --- |
-| 插件装载、注册表、命名空间与依赖校验 | agent 域：loop、context、dispatch、roster、messaging、budget |
-| 事件总线：seq、缓冲、订阅、续传判定 | 会话、存储、鉴权、权限审批、变更集、沙箱 |
-| WebSocket 传输：握手、信封路由、`/healthz`、`transport` 能力 | 工具清单里的其余 11 个工具 |
-| `kernel.*` 四个方法与协议客户端 | 五个模式（含 CEO）与 People |
-| 工具 `fs.read`、provider `openai.listModels` | UI 宿主与 UI 插件、Go 壳 |
+| 插件装载、注册表、命名空间与依赖校验 | 其余四个模式（create / educate / canvas / ceo）与 People |
+| 事件总线：seq、缓冲、订阅、续传判定 | CEO 七功能（team / delegate / team-chat / align / dashboard…） |
+| WebSocket 传输：握手、信封路由、`/healthz`、`transport` 能力、`http` 分发 | agent 域的 roster 与 messaging |
+| `kernel.*` 方法与协议客户端 | 变更集的 merge 与 resolve-the-diff |
+| 存储、鉴权（配对码 / 设备 token / 静态票据）、会话租约、历史 | 会话分支、草稿、附件、备份 |
+| 权限分档与审批（超时与中止一律 deny） | 沙箱的 overlay 私有写入层与网络白名单 |
+| 运行域：模型流、工具派发、上下文装配、中止、配额闸 | 远程票据与手机连接 |
+| 12 个工具、3 个 provider、变更集与 diff、Linux 沙箱、chat 模式 | Go 壳：桌面单文件、Android PRoot；iOS 只做远程宿主 |
+| 浏览器界面：宿主 + 16 个 UI 插件 + `ui-serve` + 构建管线 | 许可证条款 |
 
 ## 开发
 
@@ -111,8 +128,14 @@ export const plugin: Plugin = {
 ```bash
 pnpm install
 pnpm typecheck   # 对所有包做类型检查
+pnpm build:ui    # 构建界面产物到 build/ui（宿主 + 共享依赖 + 插件 chunk）
 pnpm dev         # 启动内核，默认监听 127.0.0.1:4096
 ```
+
+浏览器打开 <http://127.0.0.1:4096/ui/>：回环连接直接是本机身份，无需配对；其他设备先在本机界面的「配对」页生成一次性配对码，再在对方设备上输入（或用 `?code=` 链接）。
+
+- `AGENTGO_UI_DEBUG=1 pnpm build:ui`：不压缩并带 sourcemap。
+- `AGENTGO_UI_DIST`：界面产物目录（构建与 `ui-serve` 共用）。
 
 健康检查：
 
@@ -136,12 +159,17 @@ client.on('kernel.*', (event) => console.log(event.topic, event.data));
 
 ## 路线
 
-1. agent 域与工具集落地（先只读工具，再写入与沙箱）
-2. 会话、存储、权限审批、变更集
-3. 模式与 People
-4. UI 宿主与 UI 插件
-5. Go 壳：桌面单文件、Android PRoot；iOS 只做远程宿主
-6. 许可证定稿
+| 版本 | 代号 | 内容 |
+| --- | --- | --- |
+| v0.0.1 | start-ED | 契约与内核骨架 |
+| v0.0.2 | UX | 基础功能与浏览器界面（当前） |
+| v0.1.0 | Modes | 四个模式、会话完善、People、canvas 工具 |
+| v0.2.0 | Team | CEO 七功能、roster / messaging、变更 merge / resolve、工作区隔离 |
+| v0.3.0 | Remote | 远程票据与手机连接、附件 / 语音 / 引用 |
+| v0.4.0 | Shell | Go 壳：桌面 embed 与打包 |
+| v0.5.0 | Polish | 性能与文档 |
+| v0.9.0 | RC | 全量回归、许可证定稿 |
+| v1.0.0 | Complete | 正式版 |
 
 ## 许可
 

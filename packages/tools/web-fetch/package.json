@@ -1,0 +1,16 @@
+{
+  "name": "@agentgo/tool-web-fetch",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/core": "workspace:*",
+    "@agentgo/contract-tool": "workspace:*"
+  }
+}

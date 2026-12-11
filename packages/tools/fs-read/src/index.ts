@@ -19,6 +19,9 @@ const tool: Tool = {
   effects: ['read'],
   preview: 'none',
   concurrency: 'safe',
+  paths(input: unknown): string[] {
+    return isRecord(input) && typeof input.path === 'string' ? [input.path] : [];
+  },
   async run(input, ctx): Promise<ToolResult> {
     if (!isRecord(input) || typeof input.path !== 'string') {
       return failure('fs.read.bad_input', 'params.path 必须是字符串');
@@ -40,7 +43,7 @@ const tool: Tool = {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-fs-read',
-    version: '0.0.1',
+    version: '0.0.2',
     coreApi: '^0.0.1',
     namespace: 'fs.read',
     provides: ['tool'],

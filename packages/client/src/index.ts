@@ -66,7 +66,7 @@ export class AgentGoClient {
         protocol: PROTOCOL_VERSION,
         token: options.token,
         pairingCode: options.pairingCode,
-        client: options.client ?? { name: '@agentgo/client', version: '0.0.1' },
+        client: options.client ?? { name: '@agentgo/client', version: '0.0.2' },
       };
 
       socket.onopen = () => socket.send(JSON.stringify(hello));

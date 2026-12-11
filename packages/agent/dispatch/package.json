@@ -1,0 +1,22 @@
+{
+  "name": "@agentgo/agent-dispatch",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/core": "workspace:*",
+    "@agentgo/contract-agent": "workspace:*",
+    "@agentgo/contract-auth": "workspace:*",
+    "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/contract-changes": "workspace:*",
+    "@agentgo/contract-permission": "workspace:*",
+    "@agentgo/contract-session": "workspace:*",
+    "@agentgo/contract-tool": "workspace:*"
+  }
+}

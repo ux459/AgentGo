@@ -1,0 +1,17 @@
+{
+  "name": "@agentgo/tool-todo",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/core": "workspace:*",
+    "@agentgo/contract-store": "workspace:*",
+    "@agentgo/contract-tool": "workspace:*"
+  }
+}

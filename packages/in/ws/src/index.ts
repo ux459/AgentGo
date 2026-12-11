@@ -6,7 +6,7 @@ let transport: WsTransport | undefined;
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/in-ws',
-    version: '0.0.1',
+    version: '0.0.2',
     coreApi: '^0.0.1',
     namespace: 'ws',
     provides: ['transport'],

@@ -173,6 +173,123 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/agent/budget:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../contracts/agent
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/agent/context:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../contracts/agent
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/agent/control:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../contracts/agent
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/agent/dispatch:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../contracts/agent
+      '@agentgo/contract-auth':
+        specifier: workspace:*
+        version: link:../../contracts/auth
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-changes':
+        specifier: workspace:*
+        version: link:../../contracts/changes
+      '@agentgo/contract-permission':
+        specifier: workspace:*
+        version: link:../../contracts/permission
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/agent/loop:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../contracts/agent
+      '@agentgo/contract-auth':
+        specifier: workspace:*
+        version: link:../../contracts/auth
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../../contracts/mode
+      '@agentgo/contract-permission':
+        specifier: workspace:*
+        version: link:../../contracts/permission
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../libs/ids
+
   packages/approval:
     dependencies:
       '@agentgo/contract-bus':
@@ -253,6 +370,21 @@ importers:
 
   packages/boot:
     dependencies:
+      '@agentgo/agent-budget':
+        specifier: workspace:*
+        version: link:../agent/budget
+      '@agentgo/agent-context':
+        specifier: workspace:*
+        version: link:../agent/context
+      '@agentgo/agent-control':
+        specifier: workspace:*
+        version: link:../agent/control
+      '@agentgo/agent-dispatch':
+        specifier: workspace:*
+        version: link:../agent/dispatch
+      '@agentgo/agent-loop':
+        specifier: workspace:*
+        version: link:../agent/loop
       '@agentgo/approval':
         specifier: workspace:*
         version: link:../approval
@@ -271,6 +403,15 @@ importers:
       '@agentgo/bus':
         specifier: workspace:*
         version: link:../bus
+      '@agentgo/changes-diff':
+        specifier: workspace:*
+        version: link:../changes/diff
+      '@agentgo/changes-track':
+        specifier: workspace:*
+        version: link:../changes/track
+      '@agentgo/chat-policy':
+        specifier: workspace:*
+        version: link:../modes/chat/policy
       '@agentgo/contract-bus':
         specifier: workspace:*
         version: link:../contracts/bus
@@ -289,18 +430,60 @@ importers:
       '@agentgo/permission':
         specifier: workspace:*
         version: link:../permission
+      '@agentgo/provider-anthropic':
+        specifier: workspace:*
+        version: link:../providers/anthropic
+      '@agentgo/provider-local':
+        specifier: workspace:*
+        version: link:../providers/local
       '@agentgo/provider-openai':
         specifier: workspace:*
         version: link:../providers/openai
+      '@agentgo/sandbox-linux':
+        specifier: workspace:*
+        version: link:../sandbox/linux
       '@agentgo/session':
         specifier: workspace:*
         version: link:../session
       '@agentgo/store-jsonl':
         specifier: workspace:*
         version: link:../store/jsonl
+      '@agentgo/tool-ask-user':
+        specifier: workspace:*
+        version: link:../tools/ask-user
+      '@agentgo/tool-fs-edit':
+        specifier: workspace:*
+        version: link:../tools/fs-edit
+      '@agentgo/tool-fs-glob':
+        specifier: workspace:*
+        version: link:../tools/fs-glob
+      '@agentgo/tool-fs-list':
+        specifier: workspace:*
+        version: link:../tools/fs-list
       '@agentgo/tool-fs-read':
         specifier: workspace:*
         version: link:../tools/fs-read
+      '@agentgo/tool-fs-search':
+        specifier: workspace:*
+        version: link:../tools/fs-search
+      '@agentgo/tool-fs-write':
+        specifier: workspace:*
+        version: link:../tools/fs-write
+      '@agentgo/tool-git-diff':
+        specifier: workspace:*
+        version: link:../tools/git-diff
+      '@agentgo/tool-git-status':
+        specifier: workspace:*
+        version: link:../tools/git-status
+      '@agentgo/tool-shell-exec':
+        specifier: workspace:*
+        version: link:../tools/shell-exec
+      '@agentgo/tool-todo':
+        specifier: workspace:*
+        version: link:../tools/todo
+      '@agentgo/tool-web-fetch':
+        specifier: workspace:*
+        version: link:../tools/web-fetch
 
   packages/bus:
     dependencies:
@@ -310,6 +493,51 @@ importers:
       '@agentgo/core':
         specifier: workspace:*
         version: link:../core
+
+  packages/changes/diff:
+    dependencies:
+      '@agentgo/contract-changes':
+        specifier: workspace:*
+        version: link:../../contracts/changes
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-text-diff':
+        specifier: workspace:*
+        version: link:../../libs/text-diff
+
+  packages/changes/track:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-changes':
+        specifier: workspace:*
+        version: link:../../contracts/changes
+      '@agentgo/contract-permission':
+        specifier: workspace:*
+        version: link:../../contracts/permission
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../libs/ids
+      '@agentgo/lib-text-diff':
+        specifier: workspace:*
+        version: link:../../libs/text-diff
 
   packages/client:
     dependencies:
@@ -462,6 +690,28 @@ importers:
 
   packages/libs/ids: {}
 
+  packages/libs/openai-compat:
+    dependencies:
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
+      '@agentgo/lib-sse':
+        specifier: workspace:*
+        version: link:../sse
+
+  packages/libs/sse: {}
+
+  packages/libs/text-diff: {}
+
+  packages/modes/chat/policy:
+    dependencies:
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../../../contracts/mode
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
   packages/permission:
     dependencies:
       '@agentgo/contract-auth':
@@ -486,11 +736,47 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/providers/anthropic:
+    dependencies:
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-sse':
+        specifier: workspace:*
+        version: link:../../libs/sse
+
+  packages/providers/local:
+    dependencies:
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-openai-compat':
+        specifier: workspace:*
+        version: link:../../libs/openai-compat
+
   packages/providers/openai:
     dependencies:
       '@agentgo/contract-provider':
         specifier: workspace:*
         version: link:../../contracts/provider
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-openai-compat':
+        specifier: workspace:*
+        version: link:../../libs/openai-compat
+
+  packages/sandbox/linux:
+    dependencies:
+      '@agentgo/contract-sandbox':
+        specifier: workspace:*
+        version: link:../../contracts/sandbox
       '@agentgo/core':
         specifier: workspace:*
         version: link:../../core
@@ -528,7 +814,127 @@ importers:
         specifier: workspace:*
         version: link:../../core
 
+  packages/tools/ask-user:
+    dependencies:
+      '@agentgo/contract-permission':
+        specifier: workspace:*
+        version: link:../../contracts/permission
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/fs-edit:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-text-diff':
+        specifier: workspace:*
+        version: link:../../libs/text-diff
+
+  packages/tools/fs-glob:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/fs-list:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
   packages/tools/fs-read:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/fs-search:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/fs-write:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@agentgo/lib-text-diff':
+        specifier: workspace:*
+        version: link:../../libs/text-diff
+
+  packages/tools/git-diff:
+    dependencies:
+      '@agentgo/contract-sandbox':
+        specifier: workspace:*
+        version: link:../../contracts/sandbox
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/git-status:
+    dependencies:
+      '@agentgo/contract-sandbox':
+        specifier: workspace:*
+        version: link:../../contracts/sandbox
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/shell-exec:
+    dependencies:
+      '@agentgo/contract-sandbox':
+        specifier: workspace:*
+        version: link:../../contracts/sandbox
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/todo:
+    dependencies:
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../contracts/store
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/web-fetch:
     dependencies:
       '@agentgo/contract-tool':
         specifier: workspace:*

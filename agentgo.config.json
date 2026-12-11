@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 4096,
+  "dataDir": "~/.agentgo",
+  "callTimeoutMs": 120000,
+  "plugins": [
+    "@agentgo/bus",
+    "@agentgo/in-ws",
+    "@agentgo/kernel-api",
+    "@agentgo/tool-fs-read",
+    "@agentgo/provider-openai"
+  ]
+}

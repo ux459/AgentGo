@@ -1,4 +1,4 @@
 packages:
   - packages/*
-  - shells/*
-  - web
+  - packages/*/*
+  - packages/*/*/*

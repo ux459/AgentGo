@@ -1,6 +1,7 @@
 {
   "name": "agentgo",
-  "version": "0.1.0",
+  "version": "0.0.1",
+  "codename": "start-ED",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.18.0",

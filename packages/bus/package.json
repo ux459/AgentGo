@@ -1,0 +1,16 @@
+{
+  "name": "@agentgo/bus",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/core": "workspace:*"
+  }
+}

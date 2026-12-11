@@ -173,54 +173,164 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
-  packages/adapter-desktop:
+  packages/boot:
     dependencies:
+      '@agentgo/bus':
+        specifier: workspace:*
+        version: link:../bus
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../contracts/bus
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../core
+      '@agentgo/in-ws':
+        specifier: workspace:*
+        version: link:../in/ws
+      '@agentgo/kernel-api':
+        specifier: workspace:*
+        version: link:../kernel-api
+      '@agentgo/provider-openai':
+        specifier: workspace:*
+        version: link:../providers/openai
+      '@agentgo/tool-fs-read':
+        specifier: workspace:*
+        version: link:../tools/fs-read
+
+  packages/bus:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../contracts/bus
       '@agentgo/core':
         specifier: workspace:*
         version: link:../core
 
-  packages/boot:
+  packages/client:
     dependencies:
-      '@agentgo/adapter-desktop':
+      '@agentgo/contract-auth':
         specifier: workspace:*
-        version: link:../adapter-desktop
-      '@agentgo/core':
+        version: link:../contracts/auth
+      '@agentgo/contract-bus':
         specifier: workspace:*
-        version: link:../core
-      '@agentgo/in':
+        version: link:../contracts/bus
+      '@agentgo/contract-protocol':
         specifier: workspace:*
-        version: link:../in
-      '@agentgo/provider-openai':
+        version: link:../contracts/protocol
+
+  packages/contracts/agent: {}
+
+  packages/contracts/auth: {}
+
+  packages/contracts/bus: {}
+
+  packages/contracts/changes: {}
+
+  packages/contracts/mode:
+    dependencies:
+      '@agentgo/contract-tool':
         specifier: workspace:*
-        version: link:../provider-openai
-      '@agentgo/tool-fs-read':
+        version: link:../tool
+
+  packages/contracts/people: {}
+
+  packages/contracts/protocol:
+    dependencies:
+      '@agentgo/contract-auth':
         specifier: workspace:*
-        version: link:../tool-fs-read
+        version: link:../auth
+
+  packages/contracts/provider:
+    dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../tool
+
+  packages/contracts/sandbox: {}
+
+  packages/contracts/store: {}
+
+  packages/contracts/tool:
+    dependencies:
+      '@agentgo/contract-auth':
+        specifier: workspace:*
+        version: link:../auth
+
+  packages/contracts/transport:
+    dependencies:
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../protocol
+
+  packages/contracts/ui: {}
 
   packages/core: {}
 
-  packages/in:
+  packages/in/ws:
     dependencies:
+      '@agentgo/contract-auth':
+        specifier: workspace:*
+        version: link:../../contracts/auth
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../contracts/bus
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../contracts/protocol
+      '@agentgo/contract-transport':
+        specifier: workspace:*
+        version: link:../../contracts/transport
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+      ws:
+        specifier: ^8.18.0
+        version: 8.23.2
+    devDependencies:
+      '@types/ws':
+        specifier: ^8.5.13
+        version: 8.18.2
+
+  packages/kernel-api:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../contracts/bus
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../contracts/protocol
+      '@agentgo/contract-transport':
+        specifier: workspace:*
+        version: link:../contracts/transport
       '@agentgo/core':
         specifier: workspace:*
         version: link:../core
 
-  packages/provider-openai:
+  packages/providers/openai:
     dependencies:
+      '@agentgo/contract-provider':
+        specifier: workspace:*
+        version: link:../../contracts/provider
       '@agentgo/core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../../core
 
-  packages/tool-fs-read:
+  packages/tools/fs-read:
     dependencies:
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
       '@agentgo/core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../../core
 
 packages:
 
   '@types/node@22.20.8':
     resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
@@ -230,12 +340,30 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
 snapshots:
 
   '@types/node@22.20.8':
     dependencies:
       undici-types: 6.21.0
 
+  '@types/ws@8.18.2':
+    dependencies:
+      '@types/node': 22.20.8
+
   typescript@5.9.3: {}
 
   undici-types@6.21.0: {}
+
+  ws@8.23.2: {}

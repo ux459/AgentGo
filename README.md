@@ -2,85 +2,107 @@
   <img src="docs/assets/logo.svg" width="96" alt="AgentGo 图标" />
   <h1>AgentGo</h1>
   <p><strong>自研 agent 的跨端应用</strong><br />Node.js 内核 + React 前端 · 单仓库构建桌面端与手机端</p>
+  <p>v0.0.1 · 代号 start-ED</p>
 </div>
 
 <img src="docs/assets/divider.svg" width="100%" alt="" />
 
 > [!NOTE]
-> 早期骨架阶段：内核目前只有插件契约与注册表，agent 逻辑、通信协议与界面尚未实现。
+> v0.0.1 只落地内核骨架：插件装载、事件总线、WebSocket 传输与 `kernel.*` 方法。agent 调度、工具集、模式与界面只有契约，没有实现。
 
 ## 定位
 
-agent 逻辑自己实现，不依赖外部 CLI 的运行时。能力全部按包拆分、可插拔；内核与界面之间只通过一套本地协议通信，因此同一份代码既能打包成桌面软件，也能装进手机。
+agent 逻辑自己实现，不依赖外部 CLI 的运行时。**一切皆为插件，一个功能一个插件**；内核只负责把插件装进来、让它们互相找得到。内核与界面之间只用一套 WebSocket 协议，因此同一份代码既能打包成桌面软件，也能装进手机。
 
-## 架构
+## 四类东西
 
-<img src="docs/assets/architecture.svg" width="100%" alt="AgentGo 架构图：in 入口层调用 core 调度核心，boot 负责装配与启动，工具、模型、平台适配以包的形式注册到 core" />
-
-| 层 | 包 | 职责 |
+| 类别 | 定义 | 包 |
 | --- | --- | --- |
-| 入口层 | `@agentgo/in` | 把外部通道（HTTP、桌面 IPC、手机桥接、CLI、定时触发、语音）翻译成对 core 的调用 |
-| 调度核心 | `@agentgo/core` | 插件契约、注册表、加载与卸载；不认识任何具体实现 |
-| 启动层 | `@agentgo/boot` | 读配置、探测环境、装配插件、拉起入口、管理生命周期 |
+| 框架 | 只负责装载插件与注册表，不含任何功能 | `core`（内核侧）、`ui/host`（浏览器侧，待建） |
+| 库 | 只提供类型与调用封装，不注册任何东西 | `contracts/*`、`client` |
+| 插件 | 一切功能 | `bus`、`in/ws`、`kernel-api`、`tools/*`、`providers/*`… |
+| 壳 | 只打包与启动（Go），不提供 HTTP、不注册能力、不参与协议 | `shells/`（待建） |
 
-工具、模型 provider、平台适配各自独立成包，通过 manifest 声明自己提供什么能力、依赖哪个版本的 core 契约。
-
-<img src="docs/assets/divider.svg" width="100%" alt="" />
+插件只依赖 `core` 与 `contracts/*`；插件之间不互相 import，只通过注册表与事件总线协作。
 
 ## 目录
 
 ```text
+agentgo.config.json    启动配置：host / port / dataDir / callTimeoutMs / plugins
 packages/
-├── core/             插件契约（manifest / context / plugin）与注册表
-├── boot/             启动与装配
-├── in/               HTTP 入口层
-├── tool-fs-read/     示例工具包：读取文本文件
-├── provider-openai/  示例 provider 包
-└── adapter-desktop/  示例平台适配包
-docs/assets/          自述文件用到的图标与图示
-shells/               Electron 桌面壳、Capacitor 手机壳（待建）
-web/                  React 前端（待接入）
+├── core/               框架：插件装载 + 服务注册表
+├── client/             库：协议客户端
+├── contracts/          库：类型契约（protocol、transport、bus、tool、provider…）
+├── bus/                插件：事件总线（seq、环形缓冲、续传）
+├── kernel-api/         插件：kernel.* 方法
+├── boot/               装配入口：读配置、按依赖顺序装载
+├── in/ws/              插件：WebSocket 传输 + /healthz
+├── tools/fs-read/      插件：工具 fs.read
+└── providers/openai/   插件：OpenAI 兼容端点（listModels）
+docs/assets/            自述文件用到的图标
 ```
 
 ## 插件契约
 
-每个包导出一个 `Plugin`：
+每个插件包导出一个 `plugin`：
 
 ```ts
-export const fsReadPlugin: Plugin = {
+export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-fs-read',
-    version: '0.1.0',
-    coreApi: '^0.1.0',
+    version: '0.0.1',
+    coreApi: '^0.0.1',
+    namespace: 'fs.read',
     provides: ['tool'],
   },
   activate({ register, log }) {
-    register('tool', 'fs.read', {
-      description: '读取文本文件内容',
-      run: (path: string) => readFile(path, 'utf8'),
-    });
+    register('tool', 'fs.read', tool);
+    log('已注册工具 fs.read');
   },
 };
 ```
 
 | 规则 | 说明 |
 | --- | --- |
-| 能力范围 | 目前有三类：`tool`、`provider`、`adapter` |
-| 越权注册 | 只能注册 manifest 里声明过的能力，否则报错 |
-| 版本校验 | 加载时校验 `coreApi` 版本范围，不兼容则拒绝加载 |
+| 命名空间 | 必填；注册 id 必须等于命名空间或以 `命名空间.` 开头 |
+| 越权注册 | 只能注册 `provides` 里声明过的能力种类，否则 `kernel.capability_not_declared` |
+| 版本校验 | `coreApi` 不满足即 `kernel.core_api_mismatch` |
+| 依赖校验 | `requires` 里的插件未加载即 `kernel.dependency_missing`，boot 负责排序 |
 | 失败回滚 | 激活过程中抛错会回滚该插件已注册的实现 |
-| 卸载释放 | 卸载时按插件释放它注册的全部实现 |
+| 卸载释放 | 先中止 `signal`，再 `deactivate`，最后按插件释放注册 |
+
+能力种类是开放字符串，契约由 `@agentgo/contract-*` 定义，内核不解释。
+
+## 协议（1.0.0）
+
+只有 WebSocket。所有帧是 JSON，`v` 固定为 `1`：
+
+```jsonc
+{"v":1,"type":"hello","protocol":"1.0.0","token":"<设备 token>"}
+{"v":1,"type":"call","id":"c_1","plugin":"kernel","method":"ping","params":{}}
+{"v":1,"type":"result","id":"c_1","ok":true,"data":{"pong":true,"ts":1760000000000}}
+{"v":1,"type":"event","seq":42,"plugin":"kernel","topic":"kernel.plugin.loaded","data":{},"ts":1760000000000}
+```
+
+| 方法 | 实现者 |
+| --- | --- |
+| `hello`（帧） | 传输 |
+| `kernel.ping` | `kernel-api` |
+| `kernel.plugins.list` | `kernel-api` |
+| `kernel.capabilities` | `kernel-api` |
+| `kernel.events.subscribe` | `kernel-api`（`{ topics, since? }`，`since` 超出缓冲 → `kernel.resync_required`） |
+
+连接默认不收任何事件；事件由 `bus` 分配 `seq` 并写入环形缓冲（默认 1024 条，`AGENTGO_BUS_BUFFER` 可调）。
 
 ## 当前状态
 
-| 已实现 | 未实现 |
+| 已实现 | 只有契约 |
 | --- | --- |
-| 插件契约与注册表：加载、卸载、版本校验、失败回滚 | agent loop、工具执行、权限审批 |
-| HTTP 入口层：`GET /healthz`、`GET /v1/capabilities` | 会话与存储 |
-| 三个示例包，用来把契约跑通 | core 与前端之间的消息协议 |
-|  | 前端接入、桌面壳、手机壳 |
-
-<img src="docs/assets/divider.svg" width="100%" alt="" />
+| 插件装载、注册表、命名空间与依赖校验 | agent 域：loop、context、dispatch、roster、messaging、budget |
+| 事件总线：seq、缓冲、订阅、续传判定 | 会话、存储、鉴权、权限审批、变更集、沙箱 |
+| WebSocket 传输：握手、信封路由、`/healthz`、`transport` 能力 | 工具清单里的其余 11 个工具 |
+| `kernel.*` 四个方法与协议客户端 | 五个模式（含 CEO）与 People |
+| 工具 `fs.read`、provider `openai.listModels` | UI 宿主与 UI 插件、Go 壳 |
 
 ## 开发
 
@@ -92,20 +114,34 @@ pnpm typecheck   # 对所有包做类型检查
 pnpm dev         # 启动内核，默认监听 127.0.0.1:4096
 ```
 
-启动后可以查看状态与已注册的能力：
+健康检查：
 
 ```bash
 curl http://127.0.0.1:4096/healthz
-curl http://127.0.0.1:4096/v1/capabilities
 ```
+
+用协议客户端连上去：
+
+```ts
+import { AgentGoClient } from '@agentgo/client';
+
+const client = await AgentGoClient.connect({ url: 'ws://127.0.0.1:4096' });
+console.log(await client.call('kernel', 'ping'));
+console.log(await client.call('kernel', 'capabilities'));
+await client.subscribe(['kernel.*'], 0);
+client.on('kernel.*', (event) => console.log(event.topic, event.data));
+```
+
+配置在 `agentgo.config.json`，可用 `AGENTGO_HOST`、`AGENTGO_PORT`、`AGENTGO_DATA_DIR`、`AGENTGO_CONFIG` 覆盖。
 
 ## 路线
 
-1. 设计 core 对外协议：消息流、工具调用、审批、文件变更
-2. 接入前端（基于 deepseek-ai/chat-demo 改造）
-3. Electron 桌面壳
-4. 手机壳：Capacitor + 内置 Debian 13 用户空间运行内核
-5. 许可证定稿
+1. agent 域与工具集落地（先只读工具，再写入与沙箱）
+2. 会话、存储、权限审批、变更集
+3. 模式与 People
+4. UI 宿主与 UI 插件
+5. Go 壳：桌面单文件、Android PRoot；iOS 只做远程宿主
+6. 许可证定稿
 
 ## 许可
 

@@ -1,6 +1,6 @@
 {
   "name": "@agentgo/session",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,12 +10,13 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@agentgo/core": "workspace:*",
     "@agentgo/contract-agent": "workspace:*",
     "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/contract-mode": "workspace:*",
     "@agentgo/contract-protocol": "workspace:*",
     "@agentgo/contract-session": "workspace:*",
     "@agentgo/contract-store": "workspace:*",
+    "@agentgo/core": "workspace:*",
     "@agentgo/lib-ids": "workspace:*"
   }
 }

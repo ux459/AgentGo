@@ -7,7 +7,7 @@ const DEFAULT_BASE_URL = 'https://api.openai.com/v1';
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/provider-openai',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'openai',
     provides: ['provider'],

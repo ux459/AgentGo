@@ -11,7 +11,7 @@ const SESSION_ID = /^[A-Za-z0-9_-]{1,64}$/;
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/history',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'history',
     provides: ['history', 'api'],

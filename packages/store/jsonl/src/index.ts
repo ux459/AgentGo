@@ -151,7 +151,7 @@ function hasKeyPrefix(record: unknown, prefix: string): boolean {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/store-jsonl',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'store',
     provides: ['store'],

@@ -292,7 +292,7 @@ const route: RouteContribution = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-settings',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     slots: ['route', 'settings.section'],
   },

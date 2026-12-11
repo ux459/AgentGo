@@ -23,7 +23,7 @@ interface RunUsage {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/agent-budget',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'budget',
     provides: ['budget', 'api'],

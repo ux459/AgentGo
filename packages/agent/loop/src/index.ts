@@ -29,7 +29,7 @@ let stopApprovals: (() => void) | undefined;
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/agent-loop',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'run',
     provides: ['run', 'api'],

@@ -163,7 +163,7 @@ const route: RouteContribution = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-changes',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     requires: ['@agentgo/changes-track'],
     slots: ['route'],

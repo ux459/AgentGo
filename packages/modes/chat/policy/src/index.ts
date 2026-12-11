@@ -1,5 +1,6 @@
 import type { Plugin } from '@agentgo/core';
 import type { Mode, ModePolicy } from '@agentgo/contract-mode';
+import type { ApiHandler } from '@agentgo/contract-protocol';
 
 const policy: ModePolicy = {
   id: 'chat',
@@ -19,14 +20,18 @@ const policy: ModePolicy = {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/chat-policy',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'chat',
-    provides: ['mode'],
+    provides: ['mode', 'api'],
+    api: {
+      methods: [{ name: 'chat.policy', description: '对话模式的运行策略', returns: { policy: 'ModePolicy' } }],
+    },
   },
   activate({ register, log }) {
     const mode: Mode = { id: 'chat', policy: () => policy };
     register<Mode>('mode', 'chat', mode);
+    register<ApiHandler>('api', 'chat.policy', () => ({ policy }));
     log('已注册模式 chat');
   },
 };

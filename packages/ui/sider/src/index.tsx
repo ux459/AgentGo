@@ -119,7 +119,7 @@ function Sider() {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-sider',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     slots: ['region.sider'],
   },

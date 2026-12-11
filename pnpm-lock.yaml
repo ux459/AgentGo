@@ -406,6 +406,18 @@ importers:
       '@agentgo/bus':
         specifier: workspace:*
         version: link:../bus
+      '@agentgo/canvas-board':
+        specifier: workspace:*
+        version: link:../modes/canvas/board
+      '@agentgo/canvas-export':
+        specifier: workspace:*
+        version: link:../modes/canvas/export
+      '@agentgo/canvas-layout':
+        specifier: workspace:*
+        version: link:../modes/canvas/layout
+      '@agentgo/canvas-policy':
+        specifier: workspace:*
+        version: link:../modes/canvas/policy
       '@agentgo/changes-diff':
         specifier: workspace:*
         version: link:../changes/diff
@@ -421,6 +433,33 @@ importers:
       '@agentgo/core':
         specifier: workspace:*
         version: link:../core
+      '@agentgo/create-artifacts':
+        specifier: workspace:*
+        version: link:../modes/create/artifacts
+      '@agentgo/create-checkpoints':
+        specifier: workspace:*
+        version: link:../modes/create/checkpoints
+      '@agentgo/create-policy':
+        specifier: workspace:*
+        version: link:../modes/create/policy
+      '@agentgo/create-workspace':
+        specifier: workspace:*
+        version: link:../modes/create/workspace
+      '@agentgo/educate-curriculum':
+        specifier: workspace:*
+        version: link:../modes/educate/curriculum
+      '@agentgo/educate-explain':
+        specifier: workspace:*
+        version: link:../modes/educate/explain
+      '@agentgo/educate-policy':
+        specifier: workspace:*
+        version: link:../modes/educate/policy
+      '@agentgo/educate-progress':
+        specifier: workspace:*
+        version: link:../modes/educate/progress
+      '@agentgo/educate-quiz':
+        specifier: workspace:*
+        version: link:../modes/educate/quiz
       '@agentgo/history':
         specifier: workspace:*
         version: link:../history
@@ -454,6 +493,21 @@ importers:
       '@agentgo/tool-ask-user':
         specifier: workspace:*
         version: link:../tools/ask-user
+      '@agentgo/tool-canvas-add':
+        specifier: workspace:*
+        version: link:../tools/canvas-add
+      '@agentgo/tool-canvas-link':
+        specifier: workspace:*
+        version: link:../tools/canvas-link
+      '@agentgo/tool-canvas-move':
+        specifier: workspace:*
+        version: link:../tools/canvas-move
+      '@agentgo/tool-canvas-remove':
+        specifier: workspace:*
+        version: link:../tools/canvas-remove
+      '@agentgo/tool-canvas-update':
+        specifier: workspace:*
+        version: link:../tools/canvas-update
       '@agentgo/tool-fs-edit':
         specifier: workspace:*
         version: link:../tools/fs-edit
@@ -576,7 +630,11 @@ importers:
 
   packages/contracts/bus: {}
 
+  packages/contracts/canvas: {}
+
   packages/contracts/changes: {}
+
+  packages/contracts/educate: {}
 
   packages/contracts/mode:
     dependencies:
@@ -709,14 +767,275 @@ importers:
 
   packages/libs/text-diff: {}
 
+  packages/modes/canvas/board:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../../contracts/canvas
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../../libs/ids
+
+  packages/modes/canvas/export:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../../contracts/canvas
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/canvas/layout:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../../contracts/canvas
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/canvas/policy:
+    dependencies:
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../../../contracts/mode
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
   packages/modes/chat/policy:
     dependencies:
       '@agentgo/contract-mode':
         specifier: workspace:*
         version: link:../../../contracts/mode
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
       '@agentgo/core':
         specifier: workspace:*
         version: link:../../../core
+
+  packages/modes/create/artifacts:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-changes':
+        specifier: workspace:*
+        version: link:../../../contracts/changes
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../../libs/ids
+
+  packages/modes/create/checkpoints:
+    dependencies:
+      '@agentgo/contract-agent':
+        specifier: workspace:*
+        version: link:../../../contracts/agent
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-changes':
+        specifier: workspace:*
+        version: link:../../../contracts/changes
+      '@agentgo/contract-permission':
+        specifier: workspace:*
+        version: link:../../../contracts/permission
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../../libs/ids
+      '@agentgo/lib-text-diff':
+        specifier: workspace:*
+        version: link:../../../libs/text-diff
+
+  packages/modes/create/policy:
+    dependencies:
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../../../contracts/mode
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/create/workspace:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/educate/curriculum:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../../contracts/educate
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../../libs/ids
+
+  packages/modes/educate/explain:
+    dependencies:
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../../contracts/educate
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/educate/policy:
+    dependencies:
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../../contracts/educate
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../../../contracts/mode
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/educate/progress:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../../contracts/educate
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+
+  packages/modes/educate/quiz:
+    dependencies:
+      '@agentgo/contract-bus':
+        specifier: workspace:*
+        version: link:../../../contracts/bus
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../../contracts/educate
+      '@agentgo/contract-protocol':
+        specifier: workspace:*
+        version: link:../../../contracts/protocol
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../../contracts/session
+      '@agentgo/contract-store':
+        specifier: workspace:*
+        version: link:../../../contracts/store
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../../core
+      '@agentgo/lib-ids':
+        specifier: workspace:*
+        version: link:../../../libs/ids
 
   packages/permission:
     dependencies:
@@ -795,6 +1114,9 @@ importers:
       '@agentgo/contract-bus':
         specifier: workspace:*
         version: link:../contracts/bus
+      '@agentgo/contract-mode':
+        specifier: workspace:*
+        version: link:../contracts/mode
       '@agentgo/contract-protocol':
         specifier: workspace:*
         version: link:../contracts/protocol
@@ -825,6 +1147,66 @@ importers:
       '@agentgo/contract-permission':
         specifier: workspace:*
         version: link:../../contracts/permission
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/canvas-add:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/canvas-link:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/canvas-move:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/canvas-remove:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
+      '@agentgo/contract-tool':
+        specifier: workspace:*
+        version: link:../../contracts/tool
+      '@agentgo/core':
+        specifier: workspace:*
+        version: link:../../core
+
+  packages/tools/canvas-update:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
       '@agentgo/contract-tool':
         specifier: workspace:*
         version: link:../../contracts/tool

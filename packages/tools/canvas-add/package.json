@@ -1,0 +1,17 @@
+{
+  "name": "@agentgo/tool-canvas-add",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-canvas": "workspace:*",
+    "@agentgo/contract-tool": "workspace:*",
+    "@agentgo/core": "workspace:*"
+  }
+}

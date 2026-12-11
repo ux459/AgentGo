@@ -14,7 +14,7 @@ const TRUNCATION_MARK = '\n…[输出已截断]';
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/agent-dispatch',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'tool',
     provides: ['dispatch'],

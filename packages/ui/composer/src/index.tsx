@@ -66,7 +66,7 @@ function Composer() {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-composer',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     requires: ['@agentgo/agent-loop'],
     slots: ['region.composer'],

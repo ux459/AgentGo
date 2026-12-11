@@ -70,7 +70,7 @@ class EventBus implements Bus {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/bus',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'bus',
     provides: ['bus'],

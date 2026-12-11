@@ -5,7 +5,7 @@ import type { Tool, ToolResult } from '@agentgo/contract-tool';
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-ask-user',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'ask.user',
     provides: ['tool'],

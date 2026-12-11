@@ -7,7 +7,7 @@ const TIMEOUT_MS = 30_000;
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-git-diff',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'git.diff',
     provides: ['tool'],

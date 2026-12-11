@@ -1,0 +1,21 @@
+{
+  "name": "@agentgo/canvas-board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/contract-canvas": "workspace:*",
+    "@agentgo/contract-protocol": "workspace:*",
+    "@agentgo/contract-session": "workspace:*",
+    "@agentgo/contract-store": "workspace:*",
+    "@agentgo/core": "workspace:*",
+    "@agentgo/lib-ids": "workspace:*"
+  }
+}

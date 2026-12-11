@@ -131,7 +131,7 @@ const section: SettingsSectionContribution = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-i18n',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     slots: ['settings.section'],
   },

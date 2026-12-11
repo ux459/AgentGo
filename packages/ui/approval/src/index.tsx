@@ -159,7 +159,7 @@ function ApprovalPanel() {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-approval',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     requires: ['@agentgo/approval'],
     slots: ['region.approval', 'approval.preview'],

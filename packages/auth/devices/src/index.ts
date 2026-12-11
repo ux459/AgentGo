@@ -15,7 +15,7 @@ interface DeviceRecord extends Device {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/auth-devices',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'auth.devices',
     provides: ['auth', 'api'],

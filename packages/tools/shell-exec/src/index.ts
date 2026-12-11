@@ -8,7 +8,7 @@ const MAX_TIMEOUT_MS = 600_000;
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-shell-exec',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'shell.exec',
     provides: ['tool'],

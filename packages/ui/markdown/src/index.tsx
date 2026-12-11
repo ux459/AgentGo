@@ -226,7 +226,7 @@ const textBlock: BlockContribution = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-markdown',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     slots: ['message.block'],
   },

@@ -13,7 +13,7 @@ interface TodoItem {
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/tool-todo',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'todo',
     provides: ['tool'],

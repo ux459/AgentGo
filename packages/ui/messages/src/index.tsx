@@ -243,7 +243,7 @@ const route: RouteContribution = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-messages',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     requires: ['@agentgo/history'],
     slots: ['route'],

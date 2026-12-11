@@ -1,0 +1,18 @@
+{
+  "name": "@agentgo/create-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-bus": "workspace:*",
+    "@agentgo/contract-protocol": "workspace:*",
+    "@agentgo/contract-session": "workspace:*",
+    "@agentgo/core": "workspace:*"
+  }
+}

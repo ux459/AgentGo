@@ -1,6 +1,6 @@
 {
   "name": "@agentgo/chat-policy",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@agentgo/core": "workspace:*",
-    "@agentgo/contract-mode": "workspace:*"
+    "@agentgo/contract-mode": "workspace:*",
+    "@agentgo/contract-protocol": "workspace:*",
+    "@agentgo/core": "workspace:*"
   }
 }

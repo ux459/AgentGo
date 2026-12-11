@@ -455,7 +455,7 @@ const service: StateService = {
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-state',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     requires: ['@agentgo/session', '@agentgo/history'],
   },

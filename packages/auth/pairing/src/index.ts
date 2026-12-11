@@ -13,7 +13,7 @@ const PAIRING_ALLOWED = new Set(['auth.pairing.redeem', 'kernel.ping']);
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/auth-pairing',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'auth.pairing',
     provides: ['auth', 'guard', 'api'],

@@ -5,29 +5,26 @@ import { join } from 'node:path';
 const root = new URL('../', import.meta.url).pathname;
 const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 
-async function packagesIn(dir) {
+/** 递归收集 packages/ 下所有含 package.json 的目录 */
+async function collect(dir, out) {
   const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
-  return entries.filter((entry) => entry.isDirectory()).map((entry) => join(dir, entry.name));
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const child = join(dir, entry.name);
+    const pkg = await readFile(join(child, 'package.json'), 'utf8').catch(() => undefined);
+    if (pkg) out.push(child);
+    await collect(child, out);
+  }
 }
 
-const candidates = [
-  ...(await packagesIn(join(root, 'packages'))),
-  ...(await packagesIn(join(root, 'packages', 'contracts'))),
-];
-
-const level2 = [];
-for (const dir of candidates) {
-  level2.push(...(await packagesIn(dir)));
-}
-candidates.push(...level2);
+const dirs = [];
+await collect(join(root, 'packages'), dirs);
 
 let updated = 0;
 let manifests = 0;
-for (const dir of candidates) {
+for (const dir of dirs) {
   const file = join(dir, 'package.json');
-  const raw = await readFile(file, 'utf8').catch(() => undefined);
-  if (!raw) continue;
-  const pkg = JSON.parse(raw);
+  const pkg = JSON.parse(await readFile(file, 'utf8'));
   if (pkg.version !== version) {
     pkg.version = version;
     await writeFile(file, `${JSON.stringify(pkg, null, 2)}\n`);
@@ -46,4 +43,4 @@ for (const dir of candidates) {
     }
   }
 }
-console.log(`版本 ${version}，更新 ${updated} 个包、${manifests} 个 manifest`);
+console.log(`版本 ${version}，扫描 ${dirs.length} 个包，更新 ${updated} 个包、${manifests} 个 manifest`);

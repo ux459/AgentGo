@@ -141,7 +141,7 @@ async function open(options: { token?: string; pairingCode?: string } = {}): Pro
       url,
       token,
       pairingCode,
-      client: { name: '@agentgo/ui-connection', version: '0.0.2' },
+      client: { name: '@agentgo/ui-connection', version: '0.1.0' },
       onClose: () => handleClose(next),
     });
   } catch (error) {
@@ -298,7 +298,7 @@ const statusAction: HeaderActionContribution = { order: 100, component: StatusPi
 export const plugin: UiPlugin = {
   manifest: {
     name: '@agentgo/ui-connection',
-    version: '0.0.2',
+    version: '0.1.0',
     uiApi: '^1.0.0',
     slots: ['header.action'],
   },

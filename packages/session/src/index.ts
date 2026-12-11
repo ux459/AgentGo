@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import type { KernelConfig, Plugin, PluginRegistry } from '@agentgo/core';
 import type { Run } from '@agentgo/contract-agent';
 import type { Bus } from '@agentgo/contract-bus';
+import type { Mode } from '@agentgo/contract-mode';
 import type { ApiHandler, CallContext } from '@agentgo/contract-protocol';
 import type {
   Lease,
@@ -21,7 +22,7 @@ const DEFAULT_MODE = 'chat';
 export const plugin: Plugin = {
   manifest: {
     name: '@agentgo/session',
-    version: '0.0.2',
+    version: '0.1.0',
     coreApi: '^0.0.1',
     namespace: 'session',
     provides: ['session', 'lease', 'api'],
@@ -53,17 +54,24 @@ export const plugin: Plugin = {
     const bus = use<Bus>('bus', 'bus');
     const holders = new Map<string, LeaseHolder>();
 
+    /** 模式必须由已装载的插件注册，否则运行时会直接失败 */
+    function assertMode(mode: string): void {
+      if (!registry.get<Mode>('mode', mode)) throw fail('mode.not_found', `模式未注册: ${mode}`);
+    }
+
     const sessions: SessionStore = {
       id: 'session',
       async create(input: SessionInput = {}): Promise<Session> {
         const id = newId('ses');
         const workspace = await resolveWorkspace(input.workspace, join(config.dataDir, 'workspaces', id));
+        const mode = input.mode ?? DEFAULT_MODE;
+        assertMode(mode);
         const now = Date.now();
         const session: Session = {
           id,
           title: input.title?.trim() || '新会话',
           workspace,
-          mode: input.mode ?? DEFAULT_MODE,
+          mode,
           createdAt: now,
           updatedAt: now,
         };
@@ -84,6 +92,7 @@ export const plugin: Plugin = {
           if (registry.get<Run>('run', 'run')?.active(id)) {
             throw fail('mode.busy', '运行进行中不能切换模式');
           }
+          assertMode(patch.mode);
         }
         const workspace =
           patch.workspace === undefined ? session.workspace : await resolveWorkspace(patch.workspace);

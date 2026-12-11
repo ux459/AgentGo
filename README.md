@@ -1,7 +1,12 @@
-# AgentGo
+<div align="center">
+  <img src="docs/assets/logo.svg" width="96" alt="AgentGo 图标" />
+  <h1>AgentGo</h1>
+  <p><strong>自研 agent 的跨端应用</strong><br />Node.js 内核 + React 前端 · 单仓库构建桌面端与手机端</p>
+</div>
 
-自研 agent 的跨端应用。Node.js 内核 + React 前端，单仓库构建桌面端与手机端。
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
+> [!NOTE]
 > 早期骨架阶段：内核目前只有插件契约与注册表，agent 逻辑、通信协议与界面尚未实现。
 
 ## 定位
@@ -10,15 +15,17 @@ agent 逻辑自己实现，不依赖外部 CLI 的运行时。能力全部按包
 
 ## 架构
 
-三层，层与层之间只通过契约通信：
+<img src="docs/assets/architecture.svg" width="100%" alt="AgentGo 架构图：in 入口层调用 core 调度核心，boot 负责装配与启动，工具、模型、平台适配以包的形式注册到 core" />
 
-| 层 | 职责 |
-| --- | --- |
-| `in` 入口层 | 把外部通道（HTTP、桌面 IPC、手机桥接、CLI、定时触发、语音）翻译成对 core 的调用 |
-| `core` 调度核心 | 插件契约、注册表、加载与卸载；不认识任何具体实现 |
-| `boot` 启动层 | 读配置、探测环境、装配插件、拉起入口、管理生命周期 |
+| 层 | 包 | 职责 |
+| --- | --- | --- |
+| 入口层 | `@agentgo/in` | 把外部通道（HTTP、桌面 IPC、手机桥接、CLI、定时触发、语音）翻译成对 core 的调用 |
+| 调度核心 | `@agentgo/core` | 插件契约、注册表、加载与卸载；不认识任何具体实现 |
+| 启动层 | `@agentgo/boot` | 读配置、探测环境、装配插件、拉起入口、管理生命周期 |
 
 工具、模型 provider、平台适配各自独立成包，通过 manifest 声明自己提供什么能力、依赖哪个版本的 core 契约。
+
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 目录
 
@@ -30,6 +37,7 @@ packages/
 ├── tool-fs-read/     示例工具包：读取文本文件
 ├── provider-openai/  示例 provider 包
 └── adapter-desktop/  示例平台适配包
+docs/assets/          自述文件用到的图标与图示
 shells/               Electron 桌面壳、Capacitor 手机壳（待建）
 web/                  React 前端（待接入）
 ```
@@ -55,28 +63,24 @@ export const fsReadPlugin: Plugin = {
 };
 ```
 
-规则：
-
-- 能力目前有三类：`tool`、`provider`、`adapter`
-- 插件只能注册 manifest 里声明过的能力，越权注册直接报错
-- 加载时校验 `coreApi` 版本范围，不兼容则拒绝加载
-- 激活过程中抛错会回滚该插件已注册的实现
-- 卸载时按插件释放它注册的全部实现
+| 规则 | 说明 |
+| --- | --- |
+| 能力范围 | 目前有三类：`tool`、`provider`、`adapter` |
+| 越权注册 | 只能注册 manifest 里声明过的能力，否则报错 |
+| 版本校验 | 加载时校验 `coreApi` 版本范围，不兼容则拒绝加载 |
+| 失败回滚 | 激活过程中抛错会回滚该插件已注册的实现 |
+| 卸载释放 | 卸载时按插件释放它注册的全部实现 |
 
 ## 当前状态
 
-已实现：
+| 已实现 | 未实现 |
+| --- | --- |
+| 插件契约与注册表：加载、卸载、版本校验、失败回滚 | agent loop、工具执行、权限审批 |
+| HTTP 入口层：`GET /healthz`、`GET /v1/capabilities` | 会话与存储 |
+| 三个示例包，用来把契约跑通 | core 与前端之间的消息协议 |
+|  | 前端接入、桌面壳、手机壳 |
 
-- 插件契约与注册表：加载、卸载、版本校验、失败回滚
-- HTTP 入口层：`GET /healthz`、`GET /v1/capabilities`
-- 三个示例包，用来把契约跑通
-
-未实现：
-
-- agent loop、工具执行、权限审批
-- 会话与存储
-- core 与前端之间的消息协议
-- 前端接入、桌面壳、手机壳
+<img src="docs/assets/divider.svg" width="100%" alt="" />
 
 ## 开发
 

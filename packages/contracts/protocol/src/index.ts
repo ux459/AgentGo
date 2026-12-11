@@ -13,6 +13,8 @@ export interface HelloFrame {
   type: 'hello';
   protocol: string;
   token?: string;
+  /** 一次性配对码：换取只能兑换 token 的 pairing 身份 */
+  pairingCode?: string;
   client?: { name: string; version: string };
 }
 

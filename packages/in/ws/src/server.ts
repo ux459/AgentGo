@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
 import { type KernelConfig, type PluginRegistry } from '@agentgo/core';
-import type { AuthHandshake, Principal } from '@agentgo/contract-auth';
+import type { AuthGuard, AuthHandshake, Principal } from '@agentgo/contract-auth';
 import { matchesTopic, type Bus, type BusEvent } from '@agentgo/contract-bus';
 import {
   PROTOCOL_VERSION,
@@ -36,10 +36,11 @@ export class WsTransport implements Transport {
   private readonly server: Server;
   private readonly wss: WebSocketServer;
   private readonly stopBus?: () => void;
+  private readonly bus?: Bus;
 
   constructor(registry: PluginRegistry, config: KernelConfig, log: (message: string) => void) {
-    if (!registry.get<AuthHandshake>('auth', 'handshake') && !isLoopback(config.host)) {
-      throw Object.assign(new Error(`监听 ${config.host} 需要鉴权插件（auth:handshake）`), {
+    if (!registry.get<AuthHandshake>('auth', 'auth.handshake') && !isLoopback(config.host)) {
+      throw Object.assign(new Error(`监听 ${config.host} 需要鉴权插件（auth:auth.handshake）`), {
         code: 'ws.auth_required',
       });
     }
@@ -50,7 +51,8 @@ export class WsTransport implements Transport {
     this.server = createServer((req, res) => this.handleHttp(req, res));
     this.wss = new WebSocketServer({ server: this.server, maxPayload: MAX_PAYLOAD });
     this.wss.on('connection', (socket, request) => this.accept(socket, request));
-    this.stopBus = registry.get<Bus>('bus', 'bus')?.subscribe('*', (event) => this.fanout(event));
+    this.bus = registry.get<Bus>('bus', 'bus');
+    this.stopBus = this.bus?.subscribe('*', (event) => this.fanout(event));
     this.server.listen(config.port, config.host, () => log(`WebSocket 监听 ${config.host}:${config.port}`));
   }
 
@@ -101,6 +103,10 @@ export class WsTransport implements Transport {
   private drop(connection: Connection): void {
     if (!this.links.delete(connection.id)) return;
     connection.lifetime.abort();
+    this.bus?.publish('ws', 'ws.connection.closed', {
+      connectionId: connection.id,
+      principal: connection.principal,
+    });
     this.log(`连接断开 ${connection.id}`);
   }
 
@@ -156,12 +162,12 @@ export class WsTransport implements Transport {
       return;
     }
 
-    const auth = this.registry.get<AuthHandshake>('auth', 'handshake');
+    const auth = this.registry.get<AuthHandshake>('auth', 'auth.handshake');
     let principal: Principal | null;
     try {
       principal = auth
         ? await auth.authenticate(
-            { token: frame.token, client: frame.client, remote: connection.remote },
+            { token: frame.token, pairingCode: frame.pairingCode, client: frame.client, remote: connection.remote },
             { signal: connection.lifetime.signal },
           )
         : isLoopback(connection.remote)
@@ -184,6 +190,7 @@ export class WsTransport implements Transport {
     }
 
     connection.principal = principal;
+    this.bus?.publish('ws', 'ws.connection.opened', { connectionId: connection.id, principal });
     this.write(connection, {
       v: 1,
       type: 'hello.ok',
@@ -202,6 +209,20 @@ export class WsTransport implements Transport {
     }
 
     const method = `${frame.plugin}.${frame.method}`;
+    const blocked = this.registry
+      .list<AuthGuard>('guard')
+      .some(({ impl }) => !impl.allow(method, connection.principal as Principal));
+    if (blocked) {
+      this.write(connection, {
+        v: 1,
+        type: 'result',
+        id: frame.id,
+        ok: false,
+        error: { code: 'kernel.unauthorized', message: `当前身份无权调用: ${method}` },
+      });
+      return;
+    }
+
     const handler = this.registry.get<ApiHandler>('api', method);
     if (!handler) {
       this.write(connection, {

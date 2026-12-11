@@ -8,5 +8,11 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentgo/contract-auth": "workspace:*",
+    "@agentgo/contract-permission": "workspace:*",
+    "@agentgo/contract-provider": "workspace:*",
+    "@agentgo/contract-tool": "workspace:*"
   }
 }

@@ -13,8 +13,10 @@ export interface UiManifest {
 export interface UiHostContext {
   /** 注册插槽贡献 */
   register(slot: string, id: string, contribution: unknown): void;
-  /** 取宿主服务（kernel 客户端、router、theme、i18n、toast…） */
+  /** 取宿主服务（kernel 客户端、router、theme、i18n、toast…）；缺失即抛错 */
   use<T>(name: string): T;
+  /** 取可选服务；缺失返回 undefined */
+  tryUse<T>(name: string): T | undefined;
   log(message: string): void;
 }
 

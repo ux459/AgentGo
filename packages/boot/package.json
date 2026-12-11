@@ -7,12 +7,21 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@agentgo/approval": "workspace:*",
+    "@agentgo/auth-devices": "workspace:*",
+    "@agentgo/auth-handshake": "workspace:*",
+    "@agentgo/auth-pairing": "workspace:*",
+    "@agentgo/auth-ticket": "workspace:*",
     "@agentgo/bus": "workspace:*",
     "@agentgo/contract-bus": "workspace:*",
     "@agentgo/core": "workspace:*",
+    "@agentgo/history": "workspace:*",
     "@agentgo/in-ws": "workspace:*",
     "@agentgo/kernel-api": "workspace:*",
+    "@agentgo/permission": "workspace:*",
     "@agentgo/provider-openai": "workspace:*",
+    "@agentgo/session": "workspace:*",
+    "@agentgo/store-jsonl": "workspace:*",
     "@agentgo/tool-fs-read": "workspace:*"
   }
 }

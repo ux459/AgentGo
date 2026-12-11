@@ -17,6 +17,10 @@ export interface ToolContext {
   /** 长任务进度，进事件流 */
   emit(progress: { message: string; percent?: number }): void;
   principal?: Principal;
+  sessionId?: string;
+  runId?: string;
+  callId?: string;
+  agentId?: string;
 }
 
 export interface ToolResult {
@@ -38,4 +42,8 @@ export interface Tool {
   /** safe：可与同类并行；exclusive：独占工作区 */
   concurrency: 'safe' | 'exclusive';
   run(input: unknown, ctx: ToolContext): Promise<ToolResult>;
+  /** 本次调用会读写的路径（相对或绝对），由 permission 校验工作区边界 */
+  paths?(input: unknown): string[];
+  /** 审批预览正文；缺省时由派发层按 preview.kind 生成简述 */
+  previewText?(input: unknown, ctx: { workspace: string }): Promise<string> | string;
 }

@@ -49,6 +49,9 @@ async function loadConfig(path: string): Promise<BootConfig> {
     port: Number(process.env.AGENTGO_PORT ?? raw.port ?? 4096),
     dataDir: expandHome(process.env.AGENTGO_DATA_DIR ?? raw.dataDir ?? '~/.agentgo'),
     callTimeoutMs: raw.callTimeoutMs ?? 120_000,
+    approvalTimeoutMs: raw.approvalTimeoutMs ?? 300_000,
+    runTimeoutMs: raw.runTimeoutMs ?? 600_000,
+    model: raw.model,
     plugins: raw.plugins ?? [],
   };
 }

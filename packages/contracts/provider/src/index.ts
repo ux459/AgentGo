@@ -40,6 +40,8 @@ export type ModelEvent =
   | { type: 'message_start'; model: string }
   | { type: 'text_delta'; text: string }
   | { type: 'thinking_delta'; thinking: string }
+  /** 思考块结束；带签名时内核原样回传给 provider */
+  | { type: 'thinking_stop'; signature?: string }
   /** 原子下发：携带完整 input，不使用增量 JSON */
   | { type: 'tool_use'; id: string; name: string; input: unknown }
   | { type: 'usage'; inputTokens: number; outputTokens: number }

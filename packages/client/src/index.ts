@@ -24,6 +24,7 @@ export class ClientError extends Error {
 export interface ClientOptions {
   url: string;
   token?: string;
+  pairingCode?: string;
   client?: { name: string; version: string };
 }
 
@@ -64,6 +65,7 @@ export class AgentGoClient {
         type: 'hello',
         protocol: PROTOCOL_VERSION,
         token: options.token,
+        pairingCode: options.pairingCode,
         client: options.client ?? { name: '@agentgo/client', version: '0.0.1' },
       };
 

@@ -3,10 +3,21 @@
   "port": 4096,
   "dataDir": "~/.agentgo",
   "callTimeoutMs": 120000,
+  "approvalTimeoutMs": 300000,
+  "runTimeoutMs": 600000,
   "plugins": [
     "@agentgo/bus",
+    "@agentgo/store-jsonl",
+    "@agentgo/auth-devices",
+    "@agentgo/auth-pairing",
+    "@agentgo/auth-ticket",
+    "@agentgo/auth-handshake",
     "@agentgo/in-ws",
     "@agentgo/kernel-api",
+    "@agentgo/session",
+    "@agentgo/history",
+    "@agentgo/permission",
+    "@agentgo/approval",
     "@agentgo/tool-fs-read",
     "@agentgo/provider-openai"
   ]

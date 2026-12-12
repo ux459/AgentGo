@@ -2,13 +2,13 @@
   <img src="docs/assets/logo.svg" width="96" alt="AgentGo 图标" />
   <h1>AgentGo</h1>
   <p><strong>自研 agent 的跨端应用</strong><br />Node.js 内核 + React 前端 · 单仓库构建桌面端与手机端</p>
-  <p>v0.0.2 · 代号 UX</p>
+  <p>v0.1.0 · 代号 Modes</p>
 </div>
 
 <img src="docs/assets/divider.svg" width="100%" alt="" />
 
 > [!NOTE]
-> v0.0.2（UX）把基础功能全部落地：存储、鉴权与会话、历史、权限与审批、运行域（模型流 / 工具派发 / 上下文 / 配额）、12 个工具、变更集、Linux 沙箱，以及浏览器界面（宿主 + 16 个 UI 插件）。其余四个模式、People、CEO 与 Go 壳仍只有契约。
+> v0.1.0（Modes）把模式体系补齐：创造、教育、画板三个模式连同各自的策略、工作区、检查点、产出物、课程、掌握度、练习、讲解、画布、布局、导出全部落地，五个画板工具进注册表，会话强制校验模式；界面新增模式切换与三个工作台（UI 插件 16 → 20）。People、CEO 与 Go 壳仍只有契约。
 
 ## 定位
 
@@ -45,10 +45,10 @@ packages/
 ├── agent/              插件：loop、context、dispatch、control、budget
 ├── changes/            插件：track、diff
 ├── sandbox/linux/      插件：命名空间隔离
-├── tools/              插件：12 个工具（fs.*、git.*、web.fetch、shell.exec、todo、ask.user）
+├── tools/              插件：20 个工具（fs.*、git.*、web.fetch、shell.exec、todo、ask.user、canvas.*）
 ├── providers/          插件：openai、anthropic、local
-├── modes/chat/policy/  插件：chat 模式策略
-└── ui/                 宿主 + ui-kit + 16 个 UI 插件 + ui-serve（静态资源）
+├── modes/              插件：chat、create、educate、canvas 四个模式（各含 policy 与功能插件）
+└── ui/                 宿主 + ui-kit + 20 个 UI 插件 + ui-serve（静态资源）
 scripts/                build-ui.mjs（界面构建）、sync-versions.mjs、sync-boot-deps.mjs
 docs/assets/            自述文件用到的图标
 ```
@@ -111,15 +111,16 @@ UI 插件两端同构，也是 `manifest + activate(ctx)`：`ctx.register(slot, 
 
 | 已实现 | 只有契约 |
 | --- | --- |
-| 插件装载、注册表、命名空间与依赖校验 | 其余四个模式（create / educate / canvas / ceo）与 People |
-| 事件总线：seq、缓冲、订阅、续传判定 | CEO 七功能（team / delegate / team-chat / align / dashboard…） |
+| 插件装载、注册表、命名空间与依赖校验 | CEO 模式七功能（team / delegate / team-chat / align / dashboard…） |
+| 事件总线：seq、缓冲、订阅、续传判定 | People（跨模式真人扮演插件） |
 | WebSocket 传输：握手、信封路由、`/healthz`、`transport` 能力、`http` 分发 | agent 域的 roster 与 messaging |
 | `kernel.*` 方法与协议客户端 | 变更集的 merge 与 resolve-the-diff |
-| 存储、鉴权（配对码 / 设备 token / 静态票据）、会话租约、历史 | 会话分支、草稿、附件、备份 |
+| 存储、鉴权（配对码 / 设备 token / 静态票据）、会话租约与模式校验、历史 | 会话分支、草稿、附件、备份 |
 | 权限分档与审批（超时与中止一律 deny） | 沙箱的 overlay 私有写入层与网络白名单 |
 | 运行域：模型流、工具派发、上下文装配、中止、配额闸 | 远程票据与手机连接 |
-| 12 个工具、3 个 provider、变更集与 diff、Linux 沙箱、chat 模式 | Go 壳：桌面单文件、Android PRoot；iOS 只做远程宿主 |
-| 浏览器界面：宿主 + 16 个 UI 插件 + `ui-serve` + 构建管线 | 许可证条款 |
+| 四个模式（chat / create / educate / canvas）的策略与功能插件 | `chat-presets`、`chat-suggestions`、画板 PNG 导出 |
+| 20 个工具、3 个 provider、变更集与 diff、Linux 沙箱 | Go 壳：桌面单文件、Android PRoot；iOS 只做远程宿主 |
+| 浏览器界面：宿主 + 20 个 UI 插件 + `ui-serve` + 构建管线 | 许可证条款 |
 
 ## 开发
 
@@ -162,12 +163,13 @@ client.on('kernel.*', (event) => console.log(event.topic, event.data));
 | 版本 | 代号 | 内容 |
 | --- | --- | --- |
 | v0.0.1 | start-ED | 契约与内核骨架 |
-| v0.0.2 | UX | 基础功能与浏览器界面（当前） |
-| v0.1.0 | Modes | 四个模式、会话完善、People、canvas 工具 |
-| v0.2.0 | Team | CEO 七功能、roster / messaging、变更 merge / resolve、工作区隔离 |
+| v0.0.2 | UX | 基础功能与浏览器界面 |
+| v0.1.0 | Modes | 创造、教育、画板三个模式与画板工具、会话模式校验、模式切换与三个工作台（当前） |
+| v0.2.0 | Team | CEO 七功能、People、roster / messaging、变更 merge / resolve、工作区隔离 |
 | v0.3.0 | Remote | 远程票据与手机连接、附件 / 语音 / 引用 |
 | v0.4.0 | Shell | Go 壳：桌面 embed 与打包 |
-| v0.5.0 | Polish | 性能与文档 |
+| v0.5.0 | Test | 核心算法单元测试与对抗测试 |
+| v0.6.0 | Polish | 性能、动效与文档 |
 | v0.9.0 | RC | 全量回归、许可证定稿 |
 | v1.0.0 | Complete | 正式版 |
 

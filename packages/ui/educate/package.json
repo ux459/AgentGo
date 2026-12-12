@@ -1,0 +1,30 @@
+{
+  "name": "@agentgo/ui-educate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "agentgo": {
+    "ui": {
+      "role": "plugin",
+      "order": 180
+    }
+  },
+  "dependencies": {
+    "@agentgo/contract-educate": "workspace:*",
+    "@agentgo/contract-ui": "workspace:*",
+    "@agentgo/ui-connection": "workspace:*",
+    "@agentgo/ui-kit": "workspace:*",
+    "@agentgo/ui-state": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

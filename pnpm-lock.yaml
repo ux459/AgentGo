@@ -1356,6 +1356,34 @@ importers:
         specifier: ^19.0.0
         version: 19.3.0(@types/react@19.3.3)
 
+  packages/ui/canvas:
+    dependencies:
+      '@agentgo/contract-canvas':
+        specifier: workspace:*
+        version: link:../../contracts/canvas
+      '@agentgo/contract-ui':
+        specifier: workspace:*
+        version: link:../../contracts/ui
+      '@agentgo/ui-connection':
+        specifier: workspace:*
+        version: link:../connection
+      '@agentgo/ui-kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@agentgo/ui-state':
+        specifier: workspace:*
+        version: link:../state
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.3.0(@types/react@19.3.3)
+
   packages/ui/changes:
     dependencies:
       '@agentgo/contract-changes':
@@ -1432,6 +1460,59 @@ importers:
       zustand:
         specifier: ^5.0.0
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.3.0(@types/react@19.3.3)
+
+  packages/ui/create:
+    dependencies:
+      '@agentgo/contract-ui':
+        specifier: workspace:*
+        version: link:../../contracts/ui
+      '@agentgo/ui-connection':
+        specifier: workspace:*
+        version: link:../connection
+      '@agentgo/ui-kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@agentgo/ui-state':
+        specifier: workspace:*
+        version: link:../state
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.3.0(@types/react@19.3.3)
+
+  packages/ui/educate:
+    dependencies:
+      '@agentgo/contract-educate':
+        specifier: workspace:*
+        version: link:../../contracts/educate
+      '@agentgo/contract-ui':
+        specifier: workspace:*
+        version: link:../../contracts/ui
+      '@agentgo/ui-connection':
+        specifier: workspace:*
+        version: link:../connection
+      '@agentgo/ui-kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@agentgo/ui-state':
+        specifier: workspace:*
+        version: link:../state
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
     devDependencies:
       '@types/react':
         specifier: ^19.0.0
@@ -1567,6 +1648,34 @@ importers:
       '@agentgo/contract-ui':
         specifier: workspace:*
         version: link:../../contracts/ui
+      '@agentgo/ui-kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@agentgo/ui-state':
+        specifier: workspace:*
+        version: link:../state
+      react:
+        specifier: ^19.0.0
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.0.0
+        version: 19.3.0(@types/react@19.3.3)
+
+  packages/ui/modes:
+    dependencies:
+      '@agentgo/contract-session':
+        specifier: workspace:*
+        version: link:../../contracts/session
+      '@agentgo/contract-ui':
+        specifier: workspace:*
+        version: link:../../contracts/ui
+      '@agentgo/ui-connection':
+        specifier: workspace:*
+        version: link:../connection
       '@agentgo/ui-kit':
         specifier: workspace:*
         version: link:../kit

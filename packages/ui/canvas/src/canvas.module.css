@@ -1,0 +1,119 @@
+.page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  height: 100%;
+  padding: 16px 20px;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewport {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0) 0 0 / 24px 24px,
+    var(--surface);
+}
+
+.surface {
+  position: relative;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.links line {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.links text {
+  fill: var(--text-dim);
+  font-size: 12px;
+}
+
+.node {
+  position: absolute;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: box-shadow var(--dur-micro) var(--ease);
+}
+
+.node:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.nodeDragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-2);
+  z-index: 2;
+}
+
+.nodeType {
+  color: var(--text-faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nodeText {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+}
+
+.download {
+  font-size: 12px;
+}
+
+.export {
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: var(--anim-wipe) var(--dur-base) var(--ease) both;
+}
+
+.error {
+  padding: 8px 12px;
+  border: 1px solid var(--danger);
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12px;
+}
